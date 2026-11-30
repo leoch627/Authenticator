@@ -6,7 +6,7 @@
     <a-file-input
       button-type="file"
       accept="image/*"
-      @change="importQr($event, true)"
+      @change="importQr($event)"
       multiple="true"
       :label="i18n.import_backup_qr"
     />
@@ -23,7 +23,7 @@ import { Encryption } from "../../models/encryption";
 
 export default Vue.extend({
   methods: {
-    async importQr(event: Event, closeWindow: Boolean) {
+    async importQr(event: Event) {
       const target = event.target as HTMLInputElement;
       if (!target || !target.files) {
         return;
@@ -71,21 +71,15 @@ export default Vue.extend({
             alert(this.i18n.migration_fail);
           }
 
-          if (closeWindow) {
-            window.close();
-          }
+          window.close();
         } else {
           alert(this.i18n.errorqr);
-          if (closeWindow) {
-            window.close();
-          }
+          window.close();
         }
       } else {
         alert(this.i18n.updateFailure);
-        if (closeWindow) {
-          window.alert(this.i18n.updateFailure);
-          window.close();
-        }
+        window.alert(this.i18n.updateFailure);
+        window.close();
       }
       return;
     },
