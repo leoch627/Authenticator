@@ -4,7 +4,7 @@
       button-type="file"
       accept="application/json, text/plain"
       v-if="!getFilePassphrase"
-      @change="importFile($event, true)"
+      @change="importFile($event)"
       :label="i18n.import_backup_file"
     />
     <div class="import_file_passphrase" v-else>
@@ -38,7 +38,7 @@ export default Vue.extend({
     };
   },
   methods: {
-    importFile(event: Event, closeWindow: Boolean) {
+    importFile(event: Event) {
       const target = event.target as HTMLInputElement;
       if (!target || !target.files) {
         return;
@@ -135,9 +135,7 @@ export default Vue.extend({
               alert(this.i18n.migration_fail);
             }
 
-            if (closeWindow) {
-              window.close();
-            }
+            window.close();
           } else {
             alert(this.i18n.migration_fail);
             this.getFilePassphrase = false;
@@ -147,9 +145,7 @@ export default Vue.extend({
         reader.readAsText(target.files[0], "utf8");
       } else {
         alert(this.i18n.migration_fail);
-        if (closeWindow) {
-          window.close();
-        }
+        window.close();
       }
       return;
     },
